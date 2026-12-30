@@ -13,8 +13,8 @@ pipeline {
                     echo "Build Number: $buildNumber"
 
                     // Use them in shell commands
-                    sh 'sudo docker --version'
-                    sh 'sudo dotnet --info'
+                    sh 'docker --version'
+                    sh 'dotnet --info'
                 }
             }
         }
@@ -23,7 +23,7 @@ pipeline {
             steps {
                 script {
                     // Clone the Git repository's master branch
-                    def gitRepoUrl = 'https://github.com/anshulc55/Jenkins_Upgradev3.git'
+                    def gitRepoUrl = 'https://github.com/vanja4/Jenkins_Upgradev3.git'
 
                     checkout([$class: 'GitSCM', 
                         branches: [[name: '*/master']], 
